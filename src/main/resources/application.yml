@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: crypto-service
+  jackson:
+    default-property-inclusion: non_null
+
+crypto:
+  # 演示密钥便于开箱体验，生产环境必须关闭并通过配置/导入接口托管真实密钥
+  demo-keys: true
+  policy:
+    # 为空表示允许全部推荐算法；弱算法始终被拒绝
+    allowed-algorithms: []
+    # 生产环境建议 false，只允许通过 keyId 引用服务端密钥
+    allow-inline-keys: true
+  # 可通过配置预置密钥（生产环境推荐，secret/private-key 建议由 KMS 注入）
+  keys: []
+#    - id: biz-aes-256
+#      type: AES
+#      secret: <base64-32-bytes>
+#    - id: biz-rsa
+#      type: RSA
+#      private-key: <PKCS#8 base64 或 PEM>
+#      public-key: <X.509 base64 或 PEM>
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.example.cryptoservice: INFO
